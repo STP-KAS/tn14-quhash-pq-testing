@@ -4,6 +4,8 @@
 
 Clean builder testing of the TN14 QuHash UTXO commitment and the post-quantum opcodes (SPHINCS+, WOTS+C, finite-field operations), following the upstream invitation to builders to experiment and share feedback.
 
+The longer note is [What, why, how](WHAT-WHY-HOW.md): what was measured, why we ran it, how the counts were split, a humble impact sketch from the mass table, and the fixes and alternatives that were actually tried. No new chain was started for that page.
+
 **Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has accepted one live spend of every SPHINCS+ set. A later closed chain with the sample-rate profile mined 5,756 spends of a mixed set and a fresh node matched after pruning. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
 
 ## Baseline (2026-12-28)
