@@ -4,7 +4,7 @@
 
 Clean builder testing of the TN14 QuHash UTXO commitment and the post-quantum opcodes (SPHINCS+, WOTS+C, finite-field operations), following the upstream invitation to builders to experiment and share feedback.
 
-**Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has accepted one live spend of every SPHINCS+ set. A later closed chain with the sample-rate profile mined 5,756 spends of a mixed set and a fresh node matched after pruning. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
+**Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has accepted one live spend of every SPHINCS+ set. A later closed chain with the sample-rate profile mined 5,756 spends of a mixed set and a fresh node matched after pruning. That same chain then mined a pipelined 12,000-spend window and a 24,000-spend window, 0 rejected on both nodes. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
 
 ## Baseline (2026-12-28)
 
@@ -59,6 +59,18 @@ Same binary, one mining thread, loopback only, about 15:57–16:10 Brussels. Dif
 - Of 6,000 prepared mixed spends, 5,756 were submitted and 5,756 were mined, 0 rejected, in 90.003 s. That is 63.95 own-fleet tx/s over that window. The other 244 were still in the signer when the window closed. Accepting-block latency was p50 177 ms, p95 512 ms, p99 652 ms.
 - Average compute mass in the busiest 10-second bucket was 15,346.7, against a 500,000 block limit.
 - A fresh node took a headers proof after the pruning point had moved, imported 663 trusted DAA blocks, and matched the other two nodes at virtual DAA 7,944 with 4,945 retained blocks. Seven version-3 commitments matched, including the pruning-point header.
+
+## Desk closed pipelined windows (2026-12-28)
+
+Full sanitized log: [this repo](2026-12-28-desk-scale-pipeline.md) and [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-desk-pipeline.md).
+
+Same chain, resumed, same profile, 48 submits in flight, about 17:31–17:41 Brussels.
+
+- 12,000 prepared, 12,000 submitted, 12,000 mined on each node, 0 rejected, in a 3.371 s submit call (3,559.8 offered tx/s). Accepting-block latency p50 957 ms, p95 2,548 ms, p99 4,149 ms. The unique-tx counter put all 12,000 in one snapshot at 1,199.85.
+- 24,000 prepared, 24,000 submitted, 24,000 mined on each node, 0 rejected, in an 8.818 s submit call (2,721.7 offered tx/s). Accepting-block latency p50 918 ms, p95 3,116 ms, p99 4,655 ms. Unique-tx snapshots were 2,040.44 then 356.45, and the accepted counts sum to 24,000.
+- Peer input was 0. Both nodes verified the QuHash commitment at the pruning point that moved during the second window. The busiest snapshot's average transient mass was 813,083.5 against a 1,000,000 block maximum.
+
+Still open: a second host reading the chain, the desk cross-audit of the Mini public redeem scripts, and any public confirmation of the heavier sets. No final verdict.
 
 ## Reproducibility
 
