@@ -4,7 +4,7 @@
 
 Clean builder testing of the TN14 QuHash UTXO commitment and the post-quantum opcodes (SPHINCS+, WOTS+C, finite-field operations), following the upstream invitation to builders to experiment and share feedback.
 
-**Status:** baseline measured. At-scale testing is in progress. **No final verdict yet.**
+**Status:** baseline measured, and a Mini public round of field, Merkle, and Blake2s spends is logged. Larger SPHINCS+ sets are still a source model, not a live signature. **No final verdict yet.**
 
 ## Baseline (2026-12-28)
 
@@ -25,9 +25,18 @@ Full sanitized log: [`tn-master` history of runs](https://github.com/STP-KAS/tn-
 - `script_tests_pq.json` has field, Merkle-fold and Blake2s vectors, but no valid SPHINCS+ or WOTS+C spend vectors.
 - RPC/SDK still names the commitment field `utxoCommitment` without naming the scheme, and the upstream TN14 guide does not mention QuHash.
 
+## Mini public round (2026-12-28)
+
+Full sanitized log: [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-mini.md).
+
+- Nine script families (M31 add/sub/inverse, QM31 inverse, field switching, Blake2s, two Merkle folds, and Blake2s then Merkle) were each accepted twice on the public node. Empty-mempool confirmation sat in one poll bucket: 419–425 ms, then 673–681 ms.
+- A second copy that reused the same script hash was rejected as already in the mempool. The other output confirmed when it was submitted once. That was a harness miss.
+- The twelve SPHINCS+ parameter sets are priced from source. The model matches the published `Sha2_128s` mass and fee. Under that model `Shake128s` and `Shake128f` are compute-bound and the other ten are transient-bound. They were not signed on this host.
+- Desk cross-audit of this round is still open.
+
 ## At-scale results
 
-_In progress. Closed-environment at-scale results will be added here after cross-audit, before any final verdict._
+_Still open: live signatures for the larger SPHINCS+ sets, a public burst that is not a single empty-mempool block, and the desk cross-audit. No final verdict._
 
 ## Reproducibility
 
