@@ -4,7 +4,7 @@
 
 Clean builder testing of the TN14 QuHash UTXO commitment and the post-quantum opcodes (SPHINCS+, WOTS+C, finite-field operations), following the upstream invitation to builders to experiment and share feedback.
 
-**Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has now accepted one live spend of every SPHINCS+ set. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
+**Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has accepted one live spend of every SPHINCS+ set. A later closed chain with the sample-rate profile mined 5,756 spends of a mixed set and a fresh node matched after pruning. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
 
 ## Baseline (2026-12-28)
 
@@ -45,7 +45,20 @@ A closed TN14-code chain, `kaspad 2.3.0-tn14.1`, one mining thread, loopback onl
 - Two headers-proof IBDs after the pruning point moved stopped with a short DAA window (37 entries, then 7). A third chain, synced while it still retained every block, matched 6 headers, including the commitment.
 - `cargo test -p kaspa-txscript --lib` on `tn14` at `546fd3cd`: 177 passed, 0 failed, 3 ignored. One mining standardness test passed. No advisory was opened.
 
-Still open: a second host reading this closed chain, the desk cross-audit of the Mini public redeem scripts, a post-prune IBD with the sample-rate profile already logged on the Mini PC, and any public confirmation of the heavier sets. No final verdict.
+The sample-rate follow-up is [this repo](2026-12-28-desk-scale-rate.md) and [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-desk-rate.md).
+
+Still open: a second host reading either closed chain, the desk cross-audit of the Mini public redeem scripts, and any public confirmation of the heavier sets. No final verdict.
+
+## Desk closed sample-rate follow-up (2026-12-28)
+
+Full sanitized log: [this repo](2026-12-28-desk-scale-rate.md) and [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-desk-rate.md).
+
+Same binary, one mining thread, loopback only, about 15:57–16:10 Brussels. Difficulty sample rate 1, past-median sample rate 20, stock window sizes. Proof-of-work stayed on.
+
+- Nineteen families accepted again: 19 submitted, 19 accepted, 0 rejected.
+- Of 6,000 prepared mixed spends, 5,756 were submitted and 5,756 were mined, 0 rejected, in 90.003 s. That is 63.95 own-fleet tx/s over that window. The other 244 were still in the signer when the window closed. Accepting-block latency was p50 177 ms, p95 512 ms, p99 652 ms.
+- Average compute mass in the busiest 10-second bucket was 15,346.7, against a 500,000 block limit.
+- A fresh node took a headers proof after the pruning point had moved, imported 663 trusted DAA blocks, and matched the other two nodes at virtual DAA 7,944 with 4,945 retained blocks. Seven version-3 commitments matched, including the pruning-point header.
 
 ## Reproducibility
 
