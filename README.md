@@ -4,7 +4,7 @@
 
 Clean builder testing of the TN14 QuHash UTXO commitment and the post-quantum opcodes (SPHINCS+, WOTS+C, finite-field operations), following the upstream invitation to builders to experiment and share feedback.
 
-**Status:** baseline measured, and a Mini public round of field, Merkle, and Blake2s spends is logged. Larger SPHINCS+ sets are still a source model, not a live signature. **No final verdict yet.**
+**Status:** baseline measured, a Mini public round of field, Merkle, and Blake2s spends is logged, and a desk closed chain has now accepted one live spend of every SPHINCS+ set. The public network still has the morning `Sha2_128s` spend only. **No final verdict yet.**
 
 ## Baseline (2026-12-28)
 
@@ -34,9 +34,18 @@ Full sanitized log: [`tn-master` history of runs](https://github.com/STP-KAS/tn-
 - The twelve SPHINCS+ parameter sets are priced from source. The model matches the published `Sha2_128s` mass and fee. Under that model `Shake128s` and `Shake128f` are compute-bound and the other ten are transient-bound. They were not signed on this host.
 - Desk cross-audit of this round is still open.
 
-## At-scale results
+## Desk closed catalog (2026-12-28)
 
-_Still open: live signatures for the larger SPHINCS+ sets, a public burst that is not a single empty-mempool block, and the desk cross-audit. No final verdict._
+Full sanitized log: [this repo](2026-12-28-desk-scale.md) and [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-desk.md).
+
+A closed TN14-code chain, `kaspad 2.3.0-tn14.1`, one mining thread, loopback only, about 11:40–12:06 Brussels. The public node was left running and was not a target.
+
+- Nineteen families, including all twelve SPHINCS+ sets, were each accepted on three fresh chains: 19 submitted, 19 accepted, 0 rejected. Script units for M31, WOTS+C, and `Sha2_128s` match the morning baseline (14,940, 139,140, 661,140). The heaviest set, `Shake256f`, was accepted at 27,920,000 sompi.
+- A 240-spend mix (180 M31, 36 WOTS+C, 12 QM31, 12 `Sha2_128s`) was submitted and mined with 0 rejects in 41.222 s. That is 5.82 own-fleet tx/s over that closed window. Accepting-block latency was p50 135 ms, p95 362 ms, p99 528 ms.
+- Two headers-proof IBDs after the pruning point moved stopped with a short DAA window (37 entries, then 7). A third chain, synced while it still retained every block, matched 6 headers, including the commitment.
+- `cargo test -p kaspa-txscript --lib` on `tn14` at `546fd3cd`: 177 passed, 0 failed, 3 ignored. One mining standardness test passed. No advisory was opened.
+
+Still open: a second host reading this closed chain, the desk cross-audit of the Mini public redeem scripts, a post-prune IBD with the sample-rate profile already logged on the Mini PC, and any public confirmation of the heavier sets. No final verdict.
 
 ## Reproducibility
 
