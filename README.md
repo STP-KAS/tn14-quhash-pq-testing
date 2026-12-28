@@ -30,7 +30,7 @@ Full sanitized log: [`tn-master` history of runs](https://github.com/STP-KAS/tn-
 Full sanitized log: [`tn-master` history of runs](https://github.com/STP-KAS/tn-master/blob/main/history-of-runs/2026-12-28-tn14-quhash-pq-scale-mini.md).
 
 - Nine script families (M31 add/sub/inverse, QM31 inverse, field switching, Blake2s, two Merkle folds, and Blake2s then Merkle) were each accepted twice on the public node. Empty-mempool confirmation sat in one poll bucket: 419–425 ms, then 673–681 ms.
-- A second copy that reused the same script hash was rejected as already in the mempool. The other output confirmed when it was submitted once. That was a harness miss.
+- A second copy that reused the same script hash was rejected as already in the mempool. Putting a dropped tag in each redeem script fixed that: 18 addresses, 18 confirmed spends, all in one chain block, p50 338 ms. Still not a loaded rate.
 - The twelve SPHINCS+ parameter sets are priced from source. The model matches the published `Sha2_128s` mass and fee. Under that model `Shake128s` and `Shake128f` are compute-bound and the other ten are transient-bound. They were not signed on this host.
 - Desk cross-audit of this round is still open.
 
